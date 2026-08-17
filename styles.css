@@ -1,0 +1,136 @@
+/* ============================================================
+   Byte Trade International — Stylesheet
+   ملف التنسيقات (CSS) — تم فصله من ملف index.html الأصلي
+   ============================================================ */
+
+        * { scroll-behavior: smooth; }
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            background: linear-gradient(180deg, #f8fafc 0%, #eef3ff 100%);
+            color: #0f172a;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.06);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 24px 60px rgba(37, 99, 235, 0.12);
+            border-color: rgba(37, 99, 235, 0.18);
+        }
+        .product-card {
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-8px) rotateX(2deg);
+            box-shadow: 0 22px 55px rgba(15, 23, 42, 0.12);
+        }
+        .brand-card {
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .brand-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 18px 36px rgba(37, 99, 235, 0.10);
+        }
+        .category-btn:hover {
+            background: rgba(37,99,235,0.06);
+        }
+        .hero-bg {
+            position: relative;
+            isolation: isolate;
+            background: linear-gradient(135deg, #f8fafc 0%, #edf4ff 35%, #f8fafc 100%);
+        }
+        .hero-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0; 
+}
+
+/* الطبقة الشفافة الغامقة اللي هتخلي الكلام الأبيض ينطق وتداري بكسلة الصورة */
+.hero-media .dark-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.4) 0%, rgba(15, 23, 42, 0.85) 100%);
+    z-index: 1;
+}
+
+.hero-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    /* إضافة بلور خفيف جداً للصورة (1 بكسل) بيخفي أي بكسلة ناتجة عن الزوم بتاع الشاشات العريضة */
+    filter: blur(1px); 
+    transform: scale(1.02); /* عشان الأطراف متظهرش بيضا بسبب البلور */
+}
+
+        .hero-glow {
+            display: none;
+        }
+        .grid-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.14) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes heroPan {
+            0% { transform: scale(1.03) translate3d(0, 0, 0); }
+            100% { transform: scale(1.08) translate3d(-1.5%, 1.5%, 0); }
+        }
+        .stat-counter {
+            font-variant-numeric: tabular-nums;
+        }
+        .nav-blur {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.8);
+            border-color: rgba(148,163,184,0.18);
+        }
+        .category-btn.active {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            box-shadow: 0 12px 25px rgba(37, 99, 235, 0.18);
+        }
+        .brand-card.active {
+            background: rgba(37,99,235,0.06);
+            border-color: rgba(37,99,235,0.28);
+        }
+        .brand-card.active .text-gray-300 {
+            color: #0f172a;
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .mouse-lift {
+            will-change: transform;
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+        }
+        .mouse-lift:hover {
+            box-shadow: 0 18px 38px rgba(37,99,235,0.10);
+        }

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Byte Trade International | توريد حلول الطباعة والأحبار منذ 2000 </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://i.ibb.co/tpYRk7G7/Screenshot-2026-08-11-172147-1-2.png" type="image/png">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#f5f7fb',
+                        secondary: '#ffffff',
+                        accent: '#2563eb',
+                        accentHover: '#1d4ed8',
+                        gold: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+<base >
+</head>
+<body class="bg-primary text-slate-800 overflow-x-hidden text-right">
+
+    <!-- Navigation -->
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 nav-blur border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 flex-row-reverse">
+                
+                <a href="#home" class="flex items-center space-x-3 space-x-reverse hover:opacity-80 transition-opacity cursor-pointer">
+                    <img src="https://i.ibb.co/tpYRk7G7/Screenshot-2026-08-11-172147-1-2.png" alt="Byte Trade Logo" class="w-12 h-12 rounded-lg object-contain bg-slate-100 p-1 shadow-sm">
+                    <span class="text-2xl font-bold tracking-tight">
+                        <span class="text-slate-900">BYTE</span><span class="text-accent text-blue-600">TRADE</span>
+                    </span>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+                    <a href="#home" class="text-slate-600 hover:text-slate-900 transition-colors font-medium">الرئيسية</a>
+
+                    <div class="relative group">
+                        <button class="flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors font-medium py-2 focus:outline-none">
+                            <span>الأقسام الرئيسية</span>
+                            <i class="fas fa-chevron-down text-xs transition-transform duration-200 group-hover:rotate-180"></i>
+                        </button>
+                        <div class="absolute right-0 top-full mt-1 w-64 bg-white rounded-2xl shadow-xl border border-slate-100 py-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-1 z-50">
+                            <!-- تم ربط الأقسام بنظام الفلترة والنزول التلقائي -->
+                            <a href="#products" onclick="filterProducts('printers')" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors">
+                                <i class="fas fa-print w-6 text-slate-400"></i>
+                                <span>طابعات البطاقات (Card Printers)</span>
+                            </a>
+                            <a href="#products" onclick="filterProducts('ribbons')" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors">
+                                <i class="fas fa-tape w-6 text-slate-400"></i>
+                                <span>أشرطة الطباعة (Ribbons)</span>
+                            </a>
+                            <a href="#products" onclick="filterProducts('cards')" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors">
+                                <i class="fas fa-id-card w-6 text-slate-400"></i>
+                                <span>بطاقات PVC و RFID</span>
+                            </a>
+                            
+                            <div class="my-1 border-t border-slate-100"></div>
+                            <a href="#products" onclick="filterProducts('accessories')" class="flex items-center px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors">
+                                <i class="fas fa-microchip w-6 text-slate-400"></i>
+                                <span>الملحقات والإكسسوارات</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="#about" class="text-slate-600 hover:text-slate-900 transition-colors font-medium">من نحن</a>
+                    <a href="#products" class="text-slate-600 hover:text-slate-900 transition-colors font-medium">المنتجات</a>
+                    <a href="#contact" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-semibold transition-all transform hover:scale-105 shadow-lg shadow-blue-500/20">تواصل معنا</a>
+                </div>
+
+                <button class="md:hidden text-slate-800 text-2xl" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-200">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#home" class="block text-slate-600 hover:text-slate-900 py-2">الرئيسية</a>
+                
+                <div class="py-2 border-y border-slate-100">
+                    <span class="block text-xs font-semibold text-slate-400 mb-2">الأقسام الرئيسية</span>
+                    <a href="#products" onclick="filterProducts('printers'); toggleMobileMenu();" class="block text-slate-600 py-1 pr-3 hover:text-blue-600 text-sm">طابعات البطاقات (Card Printers)</a>
+                    <a href="#products" onclick="filterProducts('ribbons'); toggleMobileMenu();" class="block text-slate-600 py-1 pr-3 hover:text-blue-600 text-sm">أشرطة الطباعة (Ribbons)</a>
+                    <a href="#products" onclick="filterProducts('cards'); toggleMobileMenu();" class="block text-slate-600 py-1 pr-3 hover:text-blue-600 text-sm">بطاقات PVC و RFID</a>
+                    <a href="#products" onclick="filterProducts('parts'); toggleMobileMenu();" class="block text-slate-600 py-1 pr-3 hover:text-blue-600 text-sm">رؤوس الطباعة وقطع الغيار (Printheads & Parts)</a>
+                    <a href="#products" onclick="filterProducts('accessories'); toggleMobileMenu();" class="block text-slate-600 py-1 pr-3 hover:text-blue-600 text-sm">الملحقات والإكسسوارات</a>
+                </div>
+
+                <a href="#about" class="block text-slate-600 hover:text-slate-900 py-2" onclick="toggleMobileMenu();">من نحن</a>
+                <a href="#products" class="block text-slate-600 hover:text-slate-900 py-2" onclick="toggleMobileMenu();">المنتجات</a>
+                <a href="#contact" class="block text-blue-600 font-semibold py-2" onclick="toggleMobileMenu();">تواصل معنا</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+<section id="home" class="hero-bg min-h-screen flex items-center relative overflow-hidden pt-28 lg:pt-32">
+    
+    <!-- الصورة وفوقها طبقة التعتيم (Overlay) -->
+    <div class="hero-media">
+        <div class="dark-overlay"></div>
+        <img src="https://i.ibb.co/rKGGRzFv/Gemini-Generated-Image-421ck9421ck9421c.png" alt="ByteTrade Hero Background">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <!-- قسمنا الشاشة نصين، النص الأول يمين (فاضي)، والنص التاني شمال (فيه الكلام) -->
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            
+            <!-- ديف فاضي عشان يحجز مكان في اليمين ويزق الكلام للشمال -->
+            <div class="hidden lg:block"></div>
+
+            <!-- الكلام بتاعك على الشمال وبدون برواز -->
+            <div class="scroll-reveal text-right" data-aos="fade-down" data-aos-delay="100">
+                
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold mb-6 backdrop-blur-sm">
+                    منذ 2000 — أكثر من 26 سنة تميز
+                </div>
+                
+                <h1 class="text-4xl md:text-5xl lg:text-7xl font-black leading-tight mb-6 text-white drop-shadow-lg">
+                    ByteTrade
+                </h1>
+                
+                <p class="text-xl text-gray-200 mb-10 leading-relaxed max-w-2xl drop-shadow">
+                    نوفر أحدث الأجهزة ومستلزمات الطباعة، الأحبار، وطابعات البطاقات وكروت الـ PVC لجميع الشركات والمؤسسات بأعلى جودة وأفضل أسعار.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 mb-12">
+                    <a href="#products" class="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-bold text-lg transition-all duration-300 transform-gpu hover:scale-105 hover:-translate-y-1 shadow-[0_10px_20px_rgba(37,99,235,0.3)] border border-blue-500">
+                        تسوق المنتجات
+                    </a>
+                    <a href="#contact" class="px-8 py-4 border border-white/30 bg-white/5 hover:bg-white/10 backdrop-blur-md text-white rounded-full font-bold text-lg transition-all duration-300 transform-gpu hover:-translate-y-1">
+                        اطلب عرض سعر
+                    </a>
+                </div>
+                
+                <!-- الإحصائيات بألوان تليق على الخلفية -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="text-right">
+                        <div class="text-4xl font-bold text-white stat-counter drop-shadow-md" data-target="26">0</div>
+                        <div class="text-blue-300 text-sm mt-1 font-medium">سنوات خبرة</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-4xl font-bold text-white stat-counter drop-shadow-md" data-target="50">0</div>
+                        <div class="text-blue-300 text-sm mt-1 font-medium">+ علامات تجارية</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-4xl font-bold text-white stat-counter drop-shadow-md" data-target="1000">0</div>
+                        <div class="text-blue-300 text-sm mt-1 font-medium">+ منتج</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Core Categories Section -->
+  <!-- Core Categories Section -->
+<section id="services" class="py-24 bg-primary">
+    <!-- تم تعديل العرض هنا ليكون max-w-[1400px] لتوسيع الشاشة -->
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 scroll-reveal" data-aos="fade-down" data-aos-delay="100">
+            <h2 class="text-accent font-semibold tracking-wide uppercase mb-3">الأقسام الرئيسية والخدمات</h2>
+            <h3 class="text-4xl md:text-5xl font-bold mb-4">
+                حلول تكنولوجية متكاملة  <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-500">     </span>
+            </h3>
+            <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                نوفر أحدث الأجهزة، الطابعات، الأنظمة الأمنية، وحلول الشبكات لضمان أعلى مستويات الكفاءة لشركتك.
+            </p>
+        </div>
+
+        <!-- تم الحفاظ على md:grid-cols-2 ليكون الكارت أعرض والمسافة gap-8 -->
+        <div class="grid md:grid-cols-2 gap-8" data-aos="fade-up" data-aos-delay="120">
+            
+            <!-- 1. Card Printers -->
+            <div class="relative service-card glass-card rounded-3xl overflow-hidden cursor-pointer group h-80 shadow-xl">
+                <img src="https://cdn.jsdelivr.net/gh/youssefnabih76-netizen/byte-trade-images/image background/Card Printers.png" alt="Card Printers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-6 text-center text-white">
+                    <h4 class="text-2xl font-bold mb-2">Card Printers</h4>
+                    <p class="text-gray-200 text-sm leading-relaxed">طابعات بطاقات أصلية من Evolis وZebra وFargo لتوريد سريع وخدمة متكاملة.</p>
+                </div>
+            </div>
+
+            <!-- 6. Ribbon Dot Matrix & Linear Printers (القسم الجديد والأكثر ربحية) -->
+            <div class="relative service-card glass-card rounded-3xl overflow-hidden cursor-pointer group h-80 shadow-xl">
+                <img src="https://i.ibb.co/qF4qt5R9/Gemini-Generated-Image-p5oyh7p5oyh7p5oy-1.jpg" alt="Dot Matrix and Linear Printer Ribbons" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-6 text-center text-white">
+                    <h4 class="text-2xl font-bold mb-2">Dot Matrix & Linear Ribbons</h4>
+                    <p class="text-gray-200 text-sm leading-relaxed">أحبار وشرائط طابعات الدوت ماتريكس والخطية الأصلية (Printronix وغيرها) لتلبية احتياجات الشركات الكبرى.</p>
+                </div>
+            </div>
+
+            <!-- 2. Ribbons & Inks -->
+            <div class="relative service-card glass-card rounded-3xl overflow-hidden cursor-pointer group h-80 shadow-xl">
+                <img src="https://cdn.jsdelivr.net/gh/youssefnabih76-netizen/byte-trade-images/image background/Ribbons & Inks.png" alt="ID Printer Ribbons" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-6 text-center text-white">
+                    <h4 class="text-2xl font-bold mb-2">Ribbons & Inks</h4>
+                    <p class="text-gray-200 text-sm leading-relaxed">أحبار وشرائط طابعات كروت الـ ID من ماركات Evolis / Zebra / MagicCard / Datacard / IDP Smart.</p>
+                </div>
+            </div>
+
+            <!-- 3. Smart & PVC Cards -->
+            <div class="relative service-card glass-card rounded-3xl overflow-hidden cursor-pointer group h-80 shadow-xl">
+                <img src="https://cdn.jsdelivr.net/gh/youssefnabih76-netizen/byte-trade-images/image background/Smart & PVC Cards.png" alt="Smart Cards" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-6 text-center text-white">
+                    <h4 class="text-2xl font-bold mb-2">Smart & PVC Cards</h4>
+                    <p class="text-gray-200 text-sm leading-relaxed">كروت ذكية وتاجات للتحكم في الأبواب، مفاتيح الفنادق، وأنظمة الانتظار والجراجات بجودة استثنائية.</p>
+                </div>
+            </div>
+
+            <!-- 4. Security Gates -->
+            <div class="relative service-card glass-card rounded-3xl overflow-hidden cursor-pointer group h-80 shadow-xl">
+                <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=800" alt="Security Gates" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-6 text-center text-white">
+                    <h4 class="text-2xl font-bold mb-2">Security & Electronic Gates</h4>
+                    <p class="text-gray-200 text-sm leading-relaxed">بوابات إلكترونية (مترو)، كشف معادن، غرف تعقيم، وأجهزة كشف حراري (COVID19).</p>
+                </div>
+            </div>
+
+            <!-- 5. Access Control & RFID -->
+            <div class="relative service-card glass-card rounded-3xl overflow-hidden cursor-pointer group h-80 shadow-xl">
+                <img src="https://i.ibb.co/tTsTR3Nx/Gemini-Generated-Image-psco4cpsco4cpsco.png" alt="Access Control & RFID" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-6 text-center text-white">
+                    <h4 class="text-2xl font-bold mb-2">Access Control & Attendance</h4>
+                    <p class="text-gray-200 text-sm leading-relaxed">أجهزة بصمة وحضور وانصراف، وأنظمة التحكم في الدخول باستخدام تقنيات RFID و UHF.</p>
+                </div>
+            </div>
+
+            
+
+             <!-- 9. Spare Parts -->
+            <div class="relative service-card glass-card rounded-3xl overflow-hidden cursor-pointer group h-80 shadow-xl">
+                <img src="https://i.ibb.co/21fr6d1d/Spare-Parts.png" alt="Spare Parts" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-6 text-center text-white">
+                    <h4 class="text-2xl font-bold mb-2">Spare Parts</h4>
+                    <p class="text-gray-200 text-sm leading-relaxed">رؤوس طباعة أصلية ومضمونة لمختلف الماركات العالمية لتجديد كفاءة طابعاتك.</p>
+                </div>
+            </div>
+
+            <!-- 7. Audio Visual & Data Show -->
+            <div class="relative service-card glass-card rounded-3xl overflow-hidden cursor-pointer group h-80 shadow-xl">
+                <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=800" alt="Audio Visual Systems" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-6 text-center text-white">
+                    <h4 class="text-2xl font-bold mb-2">Audio Visual & Data Show</h4>
+                    <p class="text-gray-200 text-sm leading-relaxed">أحدث أجهزة العرض السمعية والمرئية وشاشات العرض الضخمة (Data Show) للقاعات والمؤتمرات.</p>
+                </div>
+            </div>
+
+            <!-- 8. Networks & CCTV -->
+            <div class="relative service-card glass-card rounded-3xl overflow-hidden cursor-pointer group h-80 shadow-xl">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800" alt="Networks and CCTV" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-6 text-center text-white">
+                    <h4 class="text-2xl font-bold mb-2">Networks & CCTV</h4>
+                    <p class="text-gray-200 text-sm leading-relaxed">تصميم، تركيب وصيانة شبكات الحاسب الآلي وأنظمة كاميرات المراقبة المتقدمة.</p>
+                </div>
+            </div>
+
+            
+
+            <!-- 10. Cleaning & Labels -->
+            <div class="relative service-card glass-card rounded-3xl overflow-hidden cursor-pointer group h-80 shadow-xl">
+                <img src="https://i.ibb.co/hFSXQz9f/Gemini-Generated-Image-4lca084lca084lca.png" alt="Cleaning & Label Ribbons" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-6 text-center text-white">
+                    <h4 class="text-2xl font-bold mb-2">Cleaning & Labels</h4>
+                    <p class="text-gray-200 text-sm leading-relaxed">كيتات تنظيف الطابعات أصلية لضمان أعلى جودة تشغيل وعمر افتراضي أطول.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- About Section -->
+<section id="about" class="py-24 bg-secondary relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="scroll-reveal" data-aos="fade-up" data-aos-delay="120">
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-3xl opacity-20 blur-xl"></div>
+                    <div class="relative bg-primary rounded-3xl p-8 border border-white/10">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="text-center p-6 bg-white/5 rounded-2xl">
+                                <i class="fas fa-history text-4xl text-blue-400 mb-3"></i>
+                                <div class="text-3xl font-bold">2000</div>
+                                <div class="text-gray-400 text-sm mt-1">تأسست</div>
+                            </div>
+                            <div class="text-center p-6 bg-white/5 rounded-2xl">
+                                <i class="fas fa-shield-alt text-4xl text-purple-400 mb-3"></i>
+                                <div class="text-3xl font-bold">رائد</div>
+                                <div class="text-gray-400 text-sm mt-1">المجال الأمني والتقني</div>
+                            </div>
+                            <div class="text-center p-6 bg-white/5 rounded-2xl">
+                                <i class="fas fa-certificate text-4xl text-green-400 mb-3"></i>
+                                <div class="text-3xl font-bold">100%</div>
+                                <div class="text-gray-400 text-sm mt-1">أصلي ومضمون</div>
+                            </div>
+                            <div class="text-center p-6 bg-white/5 rounded-2xl">
+                                <i class="fas fa-tools text-4xl text-yellow-400 mb-3"></i>
+                                <div class="text-3xl font-bold">24/7</div>
+                                <div class="text-gray-400 text-sm mt-1">صيانة ودعم</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-reveal" data-aos="fade-down" data-aos-delay="140">
+                <h2 class="text-accent font-semibold tracking-wide uppercase mb-3">عن Byte Trade International</h2>
+                <h3 class="text-4xl md:text-5xl font-bold mb-6">ريادة متكاملة في <span class="gradient-text">الحلول الأمنية وتجهيزات الشركات</span></h3>
+                <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                    نحن شركة <strong>Byte Trade International</strong>، رواد توريد وصيانة حلول الطباعة، البوابات الإلكترونية الأمنية، وأنظمة التحكم الذكي منذ عام 2000. نقدم حزم متكاملة للشركات، الفنادق، والمؤسسات الكبرى بأعلى معايير الجودة العالمية.
+                </p>
+                <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                    يشمل نشاطنا توفير أحبار طابعات الكروت (Evolis, Zebra, Datacard)، بوابات المترو وأجهزة الحضور والانصراف، الكروت الذكية وأنظمة الجراجات، بالإضافة إلى تركيب شبكات الحاسب الآلي وكاميرات المراقبة وتقديم عقود صيانة احترافية.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center">
+                            <i class="fas fa-check text-blue-400"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">توكيل وتوريد أشهر الماركات العالمية</div>
+                            <div class="text-gray-500 text-sm">وكلاء ومعتمدون لأفضل العلامات التجارية في طابعات الكروت والأمن البوابي</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center">
+                            <i class="fas fa-check text-purple-400"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">أنظمة أمنية وبوابات إلكترونية متطورة</div>
+                            <div class="text-gray-500 text-sm">حلول متكاملة للبوابات الأمنية، الحضور والانصراف، ومسح الكشف الحراري</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-green-500/10 flex items-center justify-center">
+                            <i class="fas fa-check text-green-400"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">خدمات صيانة وشبكات متكاملة</div>
+                            <div class="text-gray-500 text-sm">عقود صيانة سنوية، تركيب شبكات الحاسب، وكاميرات المراقبة بأعلى كفاءة</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Brands Section -->
+<section id="brands" class="py-24 bg-slate-50 border-y border-slate-200 relative overflow-hidden">
+    <!-- تأثير إضاءة خلفية بسيط لإبراز الزجاج -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-3/4 bg-blue-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Header -->
+        <div class="text-center mb-16 scroll-reveal" data-aos="fade-down" data-aos-delay="100">
+            <h2 class="text-blue-600 font-bold tracking-widest text-sm uppercase mb-3">شركاء النجاح</h2>
+            <h3 class="text-4xl md:text-5xl font-extrabold text-slate-900">
+                العلامات <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">التجارية الموثوقة</span>
+            </h3>
+        </div>
+
+        <!-- Unified Grid: 10 Brands -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 md:gap-6 scroll-reveal" data-aos="fade-up" data-aos-delay="150">
+            
+            <!-- Brand 1 -->
+            <div class="brand-card glass-card group relative bg-white/60 backdrop-blur-md border border-slate-200/80 rounded-2xl h-32 flex items-center justify-center text-center cursor-pointer transition-all duration-500 hover:bg-white hover:border-blue-300 hover:shadow-[0_8px_30px_rgb(59,130,246,0.12)] hover:-translate-y-1.5" data-brand="Evolis">
+                <div class="text-xl md:text-2xl font-black tracking-widest text-slate-400 group-hover:text-blue-700 transition-colors duration-300">EVOLIS</div>
+            </div>
+
+            <!-- Brand 2 -->
+            <div class="brand-card glass-card group relative bg-white/60 backdrop-blur-md border border-slate-200/80 rounded-2xl h-32 flex items-center justify-center text-center cursor-pointer transition-all duration-500 hover:bg-white hover:border-blue-300 hover:shadow-[0_8px_30px_rgb(59,130,246,0.12)] hover:-translate-y-1.5" data-brand="Zebra">
+                <div class="text-xl md:text-2xl font-black tracking-widest text-slate-400 group-hover:text-blue-700 transition-colors duration-300">ZEBRA</div>
+            </div>
+
+            <!-- Brand 3 -->
+            <div class="brand-card glass-card group relative bg-white/60 backdrop-blur-md border border-slate-200/80 rounded-2xl h-32 flex items-center justify-center text-center cursor-pointer transition-all duration-500 hover:bg-white hover:border-blue-300 hover:shadow-[0_8px_30px_rgb(59,130,246,0.12)] hover:-translate-y-1.5" data-brand="Fargo">
+                <div class="text-xl md:text-2xl font-black tracking-widest text-slate-400 group-hover:text-blue-700 transition-colors duration-300">FARGO</div>
+            </div>
+
+            <!-- Brand 4 -->
+            <div class="brand-card glass-card group relative bg-white/60 backdrop-blur-md border border-slate-200/80 rounded-2xl h-32 flex items-center justify-center text-center cursor-pointer transition-all duration-500 hover:bg-white hover:border-blue-300 hover:shadow-[0_8px_30px_rgb(59,130,246,0.12)] hover:-translate-y-1.5" data-brand="Magicard">
+                <div class="text-xl md:text-2xl font-black tracking-widest text-slate-400 group-hover:text-blue-700 transition-colors duration-300">MAGICARD</div>
+            </div>
+
+            <!-- Brand 5 -->
+            <div class="brand-card glass-card group relative bg-white/60 backdrop-blur-md border border-slate-200/80 rounded-2xl h-32 flex items-center justify-center text-center cursor-pointer transition-all duration-500 hover:bg-white hover:border-blue-300 hover:shadow-[0_8px_30px_rgb(59,130,246,0.12)] hover:-translate-y-1.5" data-brand="Datacard">
+                <div class="text-xl md:text-2xl font-black tracking-widest text-slate-400 group-hover:text-blue-700 transition-colors duration-300">DATACARD</div>
+            </div>
+
+            <!-- Brand 6 -->
+            <div class="brand-card glass-card group relative bg-white/60 backdrop-blur-md border border-slate-200/80 rounded-2xl h-32 flex items-center justify-center text-center cursor-pointer transition-all duration-500 hover:bg-white hover:border-blue-300 hover:shadow-[0_8px_30px_rgb(59,130,246,0.12)] hover:-translate-y-1.5" data-brand="IDP Smart">
+                <div class="text-xl md:text-2xl font-black tracking-widest text-slate-400 group-hover:text-blue-700 transition-colors duration-300 text-center leading-tight">IDP<br><span class="text-sm">SMART</span></div>
+            </div>
+
+            <!-- Brand 7 -->
+            <div class="brand-card glass-card group relative bg-white/60 backdrop-blur-md border border-slate-200/80 rounded-2xl h-32 flex items-center justify-center text-center cursor-pointer transition-all duration-500 hover:bg-white hover:border-blue-300 hover:shadow-[0_8px_30px_rgb(59,130,246,0.12)] hover:-translate-y-1.5" data-brand="NISCA">
+                <div class="text-xl md:text-2xl font-black tracking-widest text-slate-400 group-hover:text-blue-700 transition-colors duration-300">NISCA</div>
+            </div>
+
+            <!-- Brand 8 -->
+            <div class="brand-card glass-card group relative bg-white/60 backdrop-blur-md border border-slate-200/80 rounded-2xl h-32 flex items-center justify-center text-center cursor-pointer transition-all duration-500 hover:bg-white hover:border-blue-300 hover:shadow-[0_8px_30px_rgb(59,130,246,0.12)] hover:-translate-y-1.5" data-brand="Matica">
+                <div class="text-xl md:text-2xl font-black tracking-widest text-slate-400 group-hover:text-blue-700 transition-colors duration-300">MATICA</div>
+            </div>
+
+            <!-- Brand 9 -->
+            <div class="brand-card glass-card group relative bg-white/60 backdrop-blur-md border border-slate-200/80 rounded-2xl h-32 flex items-center justify-center text-center cursor-pointer transition-all duration-500 hover:bg-white hover:border-blue-300 hover:shadow-[0_8px_30px_rgb(59,130,246,0.12)] hover:-translate-y-1.5" data-brand="HITI">
+                <div class="text-xl md:text-2xl font-black tracking-widest text-slate-400 group-hover:text-blue-700 transition-colors duration-300">HITI</div>
+            </div>
+
+            <!-- Brand 10 -->
+            <div class="brand-card glass-card group relative bg-white/60 backdrop-blur-md border border-slate-200/80 rounded-2xl h-32 flex items-center justify-center text-center cursor-pointer transition-all duration-500 hover:bg-white hover:border-blue-300 hover:shadow-[0_8px_30px_rgb(59,130,246,0.12)] hover:-translate-y-1.5" data-brand="DYMO">
+                <div class="text-xl md:text-2xl font-black tracking-widest text-slate-400 group-hover:text-blue-700 transition-colors duration-300">DYMO</div>
+            </div>
+
+        </div>
+
+        <!-- Call to Action Button -->
+        <div class="text-center mt-14 scroll-reveal" data-aos="fade-up" data-aos-delay="200">
+            <button id="showAllProducts" class="group relative inline-flex items-center justify-center px-8 py-3.5 text-base font-bold text-slate-700 bg-white border-2 border-slate-200 rounded-full overflow-hidden transition-all duration-300 hover:border-blue-500 hover:text-blue-600 hover:shadow-[0_8px_25px_rgb(59,130,246,0.15)] hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2">
+                <span class="relative z-10 flex items-center gap-2">
+                    عرض كل المنتجات
+                    <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                </span>
+            </button>
+        </div>
+    </div>
+</section>
+
+    <!-- Products Section -->
+<section id="products" class="py-24 bg-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 scroll-reveal" data-aos="fade-down" data-aos-delay="100">
+            <h2 class="text-blue-600 font-semibold tracking-wide uppercase mb-3">مخزون وحلاب متكاملة</h2>
+            <h3 class="text-4xl md:text-5xl font-bold mb-4">
+                قائمة المنتجات والحلول <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-500">المتاحة</span>
+            </h3>
+            <p class="text-slate-600 max-w-3xl mx-auto text-lg">
+                نمتلك مخزوناً واسعاً يغطي كافة احتياجات السوق من طابعات، أحبار، كروت ذكية، وبوابات أمنية. إذا لم تجد طلبك المحدد، يمكننا توفيره لك فوراً عبر خدمات التوريد الخاصة بنا.
+            </p>
+        </div>
+
+        <!-- شريط البحث السريع -->
+        <div class="max-w-3xl mx-auto mb-8 scroll-reveal" data-aos="fade-up" data-aos-delay="120">
+            <label for="productSearch" class="sr-only">ابحث عن أي منتج أو علامة تجارية</label>
+            <div class="relative">
+                <!-- أيقونة البحث (يمين) -->
+                <i class="fas fa-search absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                
+                <input id="productSearch" type="text" placeholder="ابحث عن أي منتج، موديل، أو ماركة (مثال: Evolis, Zebra, PVC...)" class="w-full rounded-full border border-slate-200 bg-white px-12 py-4 text-right text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-400 shadow-sm transition-all" />
+                
+                <!-- زر المسح X (يسار) - مخفي افتراضياً -->
+                <button id="clearSearchBtn" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-red-500 hidden transition-colors focus:outline-none" aria-label="مسح البحث">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+        </div>
+        <!-- الأزرار ونظام الفلترة -->
+        <div class="flex flex-wrap justify-center gap-3 mb-12 scroll-reveal" data-aos="fade-up" data-aos-delay="130">
+            <button id="allProductsFilter" data-category="all" class="category-btn active px-6 py-3 rounded-full border border-slate-200 bg-white text-slate-800 font-medium shadow-sm transition-all duration-300" onclick="filterProducts('all', this)">كل الحلول الأساسية</button>
+            <button data-category="access_control" class="category-btn px-6 py-3 rounded-full border border-slate-200 bg-white text-slate-700 font-medium shadow-sm transition-all" onclick="filterProducts('access_control', this)">Access Control</button>
+            <button data-category="printers" class="category-btn px-6 py-3 rounded-full border border-slate-200 bg-white text-slate-700 font-medium shadow-sm transition-all" onclick="filterProducts('printers', this)">Card Printers</button>
+            <button data-category="ribbons" class="category-btn px-6 py-3 rounded-full border border-slate-200 bg-white text-slate-700 font-medium shadow-sm transition-all" onclick="filterProducts('ribbons', this)"> Ribbons</button>
+            <button data-category="cards" class="category-btn px-6 py-3 rounded-full border border-slate-200 bg-white text-slate-700 font-medium shadow-sm transition-all" onclick="filterProducts('cards', this)">PVC &amp; RFID Cards</button>
+            <button data-category="printheads" class="category-btn px-6 py-3 rounded-full border border-slate-200 bg-white text-slate-700 font-medium shadow-sm transition-all" onclick="filterProducts('printheads', this)">Printheads &amp; Parts</button>
+            <button data-category="accessories" class="category-btn px-6 py-3 rounded-full border border-slate-200 bg-white text-slate-700 font-medium shadow-sm transition-all" onclick="filterProducts('accessories', this)">Accessories &amp; Security</button>
+        </div>
+
+        <div id="productsGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
+            <!-- سيتم عرض المنتجات المختارة هنا -->
+        </div>
+
+        <!-- رسالة احترافية أسفل المنتجات تؤكد قدرتك على توريد أي شيء -->
+        <div class="mt-16 text-center bg-white rounded-3xl p-8 border border-slate-200 shadow-sm scroll-reveal" data-aos="fade-up">
+            <h4 class="text-2xl font-bold text-slate-900 mb-3">هل تبحث عن منتج أو مواصفات خاصة غير مدرجة؟</h4>
+            <p class="text-slate-600 mb-6 max-w-2xl mx-auto">
+                نحن نقدم خدمات التوريد المخصص للشركات والمؤسسات. تواصل معنا مباشرة وسنقوم بتوفير طلبك بأفضل سعر وسرعة توريد.
+            </p>
+            <a href="#contact" class="inline-block px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-semibold transition-all shadow-lg shadow-blue-500/20">
+                اطلب منتجك الخاص الآن
+            </a>
+        </div>
+    </div>
+</section>
+    
+
+    <!-- Features Section -->
+    <section class="py-24 bg-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal" data-aos="fade-down" data-aos-delay="100">
+                <h2 class="text-accent font-semibold tracking-wide uppercase mb-3">لماذا تختارنا</h2>
+                <h3 class="text-4xl font-bold">ميزة <span class="gradient-text">Byte Trade</span></h3>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card rounded-2xl p-8 scroll-reveal product-card" data-aos="fade-up" data-aos-delay="120">
+                    <div class="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-shipping-fast text-3xl text-blue-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">توصيل سريع</h4>
+                    <p class="text-gray-400">شحن سريع وخيارات توصيل مع توافر المخزون الشائع.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 scroll-reveal product-card" data-aos="fade-up" data-aos-delay="140">
+                    <div class="w-16 h-16 bg-purple-500/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-3xl text-purple-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">ضمان الأصالة</h4>
+                    <p class="text-gray-400">كل منتج أصلي 100% مع ضمان الشركة المصنعة والدعم الفني.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 scroll-reveal product-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="w-16 h-16 bg-green-500/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-tags text-3xl text-green-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">أفضل الأسعار</h4>
+                    <p class="text-gray-400">أسعار جملة تنافسية مع خصومات للطلبات الكبيرة.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 scroll-reveal product-card" data-aos="fade-up" data-aos-delay="180">
+                    <div class="w-16 h-16 bg-yellow-500/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-tools text-3xl text-yellow-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">دعم فني</h4>
+                    <p class="text-gray-400">فريق تقني محترف لدعم التركيب وحل المشاكل.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 scroll-reveal product-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-red-500/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-warehouse text-3xl text-red-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">مخزون متوفر</h4>
+                    <p class="text-gray-400">مخزون واسع يضمن توفر المنتجات الأكثر طلباً فوراً.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 scroll-reveal product-card" data-aos="fade-up" data-aos-delay="220">
+                    <div class="w-16 h-16 bg-cyan-500/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-handshake text-3xl text-cyan-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">شراكات B2B</h4>
+                    <p class="text-gray-400">أسعار خاصة وخدمة مخصصة للشركاء التجاريين.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-secondary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="scroll-reveal" data-aos="fade-down" data-aos-delay="120">
+                    <h2 class="text-accent font-semibold tracking-wide uppercase mb-3">تواصل معنا</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold mb-6">دعنا نناقش <span class="gradient-text">احتياجاتك</span></h3>
+                    <p class="text-gray-400 text-lg mb-8">
+                        سواء كنت تحتاج شريطاً واحداً أو حل طباعة بطاقات متكامل، فريقنا جاهز لدعمك.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-blue-400"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold mb-1">الهاتف</div>
+                                <div class="text-gray-400">201025069050</div>
+                                <div class="text-gray-400">201000883234</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-fax text-purple-400"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold mb-1">فاكس</div>
+                                <div class="text-gray-400">+39 169 022 7000</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-green-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-green-400"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold mb-1">البريد الإلكتروني</div>
+                                <div class="text-gray-400">youssefnabih76@gmail.com</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-yellow-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-yellow-400"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold mb-1">العنوان</div>
+                                <div class="text-gray-400">المركز الدولي للأعمال</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-reveal" data-aos="fade-up" data-aos-delay="120">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-id-card text-white text-lg"></i>
+                        </div>
+                        <span class="text-2xl font-bold">
+                            <span class="text-white">BYTE</span><span class="text-accent">TRADE</span>
+                        </span>
+                    </div>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        شريكك الموثوق في توريد أجهزة الطباعة، الأحبار، وPVC Cards منذ 2000. جودة أصلية، أسعار توريد تنافسية، ودعم احترافي.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">المنتجات</h4>
+                    <ul class="space-y-2 text-gray-500 text-sm">
+                        <li><a href="#products" class="hover:text-white transition-colors">Ribbons</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">Card Printers</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">PVC Cards</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">RFID &amp; Tags</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">الشركة</h4>
+                    <ul class="space-y-2 text-gray-500 text-sm">
+                        <li><a href="#about" class="hover:text-white transition-colors">من نحن</a></li>
+                        <li><a href="#brands" class="hover:text-white transition-colors">العلامات</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">تواصل</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">وظائف</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">تواصل</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center hover:bg-accent transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center hover:bg-accent transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center hover:bg-accent transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-600 text-sm">© 2024 Byte Trade International. جميع الحقوق محفوظة.</p>
+                <p class="text-gray-600 text-sm mt-2 md:mt-0">توريدات الطباعة والأحبار الموثوقة منذ 2000</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>AOS.init({ duration: 800, once: true });</script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
